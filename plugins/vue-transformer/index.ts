@@ -1,6 +1,6 @@
 import type { TsdownPlugin } from "tsdown";
-import type { PluginContext, RolldownMagicString } from "rolldown";
-import { compileVueComponent } from "./utils.ts";
+import type { PluginContext } from "rolldown";
+import { compileVueComponent, type TransformOptions } from "./utils.ts";
 import normalizePath from "normalize-path";
 
 const filterIdForVueFiles = {
@@ -13,6 +13,7 @@ const filterIdForVueFiles = {
  */
 export default function vueTransformer(): TsdownPlugin {
   const _map: Record<string, string> = {};
+  const _opts: TransformOptions = {};
   return {
     name: "vue-transformer",
     tsdownConfigResolved(resolvedConfig) {
@@ -22,12 +23,13 @@ export default function vueTransformer(): TsdownPlugin {
           _map[entry] = id;
         }
       }
+      _opts.define = resolvedConfig.define;
     },
     transform: {
       filter: filterIdForVueFiles,
       async handler(this: PluginContext, src: string, id: string) {
         //TODO: Implement vue parsing using MagicString
-        let res = await compileVueComponent(this, src, id);
+        let res = await compileVueComponent(this, src, id, _opts);
         // Force emit as "asset" so Rolldown doesn't re-process as JS or CSS
         this.emitFile({
           type: "asset",

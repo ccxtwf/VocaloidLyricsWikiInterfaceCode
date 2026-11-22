@@ -4,6 +4,11 @@ import type { PluginContext } from "rolldown";
 import { basename, extname } from "path";
 import { transformRestrictedNames } from "../restricted_names/utils.ts";
 
+export interface TransformOptions {
+  inject?: Record<string, string | [string, string]>;
+  define?: Record<string, string>;
+}
+
 function getFileName(filepath: string, withExtension: boolean = true): string {
   return basename(filepath, withExtension ? undefined : extname(filepath));
 }
@@ -38,6 +43,7 @@ export async function compileVueComponent(
   ctx: PluginContext,
   src: string,
   filename: string,
+  opts: TransformOptions,
 ): Promise<string> {
   const parsed = parse(src, { filename });
   if (parsed.errors.length) {
@@ -62,6 +68,7 @@ export async function compileVueComponent(
     ctx.error(`Unable to parse script for file: ${filename}`);
   }
   const compiledScript = await transform(filename, parsedScript.content!, {
+    ...opts,
     lang: parsedScript.lang as "js" | "ts",
     sourceType: "commonjs",
     assumptions: {
