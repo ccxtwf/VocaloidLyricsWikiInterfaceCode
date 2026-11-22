@@ -43,5 +43,8 @@
     "vue": "^3.5.13",
     "word-wrap": "^1.2.5",
     "yaml": "^2.8.3"
+  },
+  "optionalDependencies": {
+    "handsontable": "^18.1.0"
   }
 }
