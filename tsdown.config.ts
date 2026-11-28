@@ -39,10 +39,6 @@ export default defineConfig(async (): Promise<UserConfig> => {
       ".json": "json",
     },
 
-    define: {
-      DEBUG: "false",
-    },
-
     plugins: [
       /**
        * Note that loadEnvironmentPlugin() may also load outDir onto the config

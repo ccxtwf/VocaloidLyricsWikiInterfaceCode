@@ -24,6 +24,7 @@ export default function loadEnv(): TsdownPlugin {
         TSDOWN_GIT_REPOSITORY_BRANCH: ghBranch = "development",
         TSDOWN_ORIGIN: origin = "http://localhost:4173/",
         TSDOWN_OUTDIR: outDir = "dist",
+        TSDOWN_DEBUG = null,
       } = envVars;
 
       setGadgetNamespace(gadgetNamespace);
@@ -32,7 +33,16 @@ export default function loadEnv(): TsdownPlugin {
       setOutDir(outDir);
 
       return {
+        /**
+         * Define profile-specific build output folders
+         */
         outDir,
+        /**
+         * Define profile-specific compile-time variables
+         */
+        define: {
+          DEBUG: TSDOWN_DEBUG === "true" ? "true" : "false",
+        },
       };
     },
   };
