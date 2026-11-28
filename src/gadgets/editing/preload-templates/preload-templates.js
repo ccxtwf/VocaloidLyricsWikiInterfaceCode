@@ -403,6 +403,7 @@
     // Create preload templates dropdown
     var dropdown = $("<select>", {
       id: "pt-list",
+      class: "cdx-select",
       title: "Select a template to insert its preloaded syntax at the current position",
       html: listHTML(parsedPrimary, config.placeholderPrimary),
     }).change(function () {
@@ -419,6 +420,7 @@
     // Create secondaryDropdown
     var dropdownSecondary = $("<select>", {
       id: "pt-list-secondary",
+      class: "cdx-select",
       title: "Select a template to insert its preloaded syntax at the current position",
       html:
         parsedSecondary === "" ? undefined : listHTML(parsedSecondary, config.placeholderSecondary),
