@@ -3,33 +3,14 @@ workspace:
 
 gadgets:
   core:
-    nsfw-modal:
-      description: "Automatically displays a popup warning for NSFW content on pages hosted throughout the Vocaloid Lyrics Wiki."
-      authors:
-        - CoolMikeHatsune22
-      code:
-        - nsfw-modal.ts
-        - nsfw-modal.less
-      resourceLoader:
-        default: true
-        hidden: true
-        namespaces: "0"
-        categories: ["Songs with NSFW content"]
-        dependencies:
-          - mediawiki.api
-          - "@wikimedia/codex"
-          - vue
-        actions:
-          - view
     nsfw-modal-redux:
       description: "Automatically displays a popup warning for NSFW content on pages hosted throughout the Vocaloid Lyrics Wiki."
       authors:
         - CoolMikeHatsune22
       code:
         - nsfw-modal-redux.ts
-        - nsfw-modal-redux.vue
-        - nsfw-modal.less
-      disabled: true
+        - nsfw-modal.vue
+        - nsfw-modal-redux.less
       resourceLoader:
         default: true
         hidden: true
@@ -66,23 +47,6 @@ gadgets:
         dependencies:
           - oojs-ui-core
           - oojs-ui-widgets
-    vlw-tl-queue-display:
-      description: "Adds a list to the sidebar/footer of the wiki that shows the translations on queue for checking/verification on the wiki."
-      authors:
-        - CoolMikeHatsune22
-      code:
-        - vlw-tl-queue-display.ts
-        - vlw-tl-queue-display.less
-      resourceLoader:
-        default: true
-        actions:
-          - view
-      dependencies:
-        - mediawiki.storage
-        - mediawiki.util
-        - vue
-        - pinia
-        - "@wikimedia/codex"
     vlw-tl-queue-display-redux:
       description: "Adds a list to the sidebar/footer of the wiki that shows the translations on queue for checking/verification on the wiki."
       authors:
@@ -97,7 +61,6 @@ gadgets:
         - vlw-tl-queue-section.vue
         - vlw-tl-queue-item.vue
         - vlw-tl-queue-more-actions.vue
-      disabled: true
       resourceLoader:
         default: true
         package: true
@@ -343,19 +306,6 @@ gadgets:
       resourceLoader:
         default: true
         hidden: true
-    user-group-badges:
-      description: "Show staff profiles on user badges."
-      authors:
-        - CoolMikeHatsune22
-      code:
-        - user-group-badges.js
-        - user-group-badges.less
-      resourceLoader:
-        default: true
-        namespaces: "2"
-        actions:
-          - view
-      disabled: true
 
   styles:
     special-page-loader:
