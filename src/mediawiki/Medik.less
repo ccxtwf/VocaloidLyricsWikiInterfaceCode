@@ -23,17 +23,6 @@ table {
   border-collapse: initial;
 }
 
-/* Global links theming */
-/*a:not(.new), a.external {
-  color: #b88d00 !important;
-}
-a:not(.new):hover, a.external:hover, a:not(.new):active, a.external:active {
-  color: #eac54a !important;
-}
-a:not(.new):visited, a.external:visited {
-  color: #8d6e09 !important;
-}*/
-
 /* Navbar */
 #mw-navbar {
   position: sticky;
@@ -73,10 +62,10 @@ a:not(.new):visited, a.external:visited {
 }
 
 /* Action toolbar */
-#p-namespaces .mw-list-item.selected {
+#p-associated-pages .mw-list-item.selected {
   font-weight: 600;
 }
-#p-namespaces .mw-list-item > a:not(.new),
+#p-associated-pages .mw-list-item > a:not(.new),
 .dropdown > a:not(.new),
 .dropdown-menu .mw-list-item > a:not(.new) {
   color: #323232 !important;
@@ -148,26 +137,16 @@ aside {
   border-bottom: solid 7px #146e00 !important;
 }
 
-/* Buttons */
-/*a[role="button"], a[role="button"]:hover, a[role="button"]:active, a[role="button"]:visited {
-  color: initial;
-}
-a.oo-ui-buttonElement-button, a.oo-ui-buttonElement-button:visited, .oo-ui-buttonElement-button .oo-ui-labelElement-label {
-  color: #ffffff;
-}
-a.oo-ui-buttonElement-button:hover, a.oo-ui-buttonElement-button:active {
-  text-decoration: none;
-  color: #fff;
-}
-[aria-selected="false"] a.oo-ui-buttonElement-button, [aria-selected="false"] a.oo-ui-buttonElement-button:visited, [aria-selected="false"] .oo-ui-buttonElement-button .oo-ui-labelElement-label {
-  color: #323232;
-}*/
-
 /* Bullet & numbered list margin */
 ol,
 ul {
   padding-left: 1.5rem;
   margin-left: 1.2rem;
+  ol,
+  ul {
+    margin-left: 0.8em;
+    padding-left: 0.8em;
+  }
 }
 dd {
   margin-left: 1.4em;
@@ -216,6 +195,14 @@ dd {
 /* Album pages */
 .album-infobox-embed nav {
   padding-bottom: 0px;
+}
+
+/* Tabbers */
+nav.tabber__tabs {
+  padding-bottom: 0;
+}
+header.tabber__header {
+  margin-bottom: 1.2em;
 }
 
 /* Comment indentation */
@@ -300,27 +287,4 @@ table#mw-allmessagestable {
 ol.references li:target,
 sup.reference:target {
   background-color: var(--background-color-progressive-subtle, #eaf3ff);
-}
-
-/* VisualEditor */
-#content.ve-init-mw-desktopArticleTarget-targetContainer {
-  overflow: initial;
-}
-
-/* Blockquotes */
-.mw-body blockquote {
-  border-left: 4px solid var(--border-color-muted, #dadde3);
-  padding: 8px 32px;
-}
-.mw-body p {
-  margin: 0.5em 0 1em 0;
-}
-.mw-body blockquote > :first-child {
-  margin-top: 0;
-}
-.mw-body blockquote > :last-child {
-  margin-bottom: 0;
-}
-.mw-body p + blockquote {
-  margin-top: 0.5em;
 }
