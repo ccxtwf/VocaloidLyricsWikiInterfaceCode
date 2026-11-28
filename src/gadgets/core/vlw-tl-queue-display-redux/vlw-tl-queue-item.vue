@@ -12,7 +12,8 @@
       <cdx-icon
         :icon="outcomeIcon"
         :class="iconCssClass"
-        size="8"
+        size="x-small"
+        v-if="outcomeIcon"
       ></cdx-icon>
       <div class="tl-check-req-producer">
         {{ songAuthor || "" }}
@@ -20,7 +21,7 @@
       <div class="tl-check-req-author">
         <cdx-icon
           :icon="cdxIconEdit"
-          size="6"
+          size="x-small"
         ></cdx-icon>
         {{ tlAuthor || "" }}
       </div>

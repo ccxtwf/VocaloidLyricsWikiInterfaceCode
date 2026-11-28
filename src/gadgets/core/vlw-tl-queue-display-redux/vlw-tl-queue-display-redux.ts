@@ -240,9 +240,12 @@ function loadApp(): void {
       populate(true);
     },
   }).use(pinia);
-  $app.mount("#" + containerId);
   $store = mw_require("./vlw-tl-queue-display-store.js")();
   $app.provide("store", $store);
+  $app.mount("#" + containerId);
+  if (DEBUG && !(mw.libs as any)["vlwTlQueueDisplay"]) {
+    (mw.libs as any)["vlwTlQueueDisplay"] = { app: $app, store: $store };
+  }
 }
 
 async function populate(noCacheMode: boolean): Promise<void> {
