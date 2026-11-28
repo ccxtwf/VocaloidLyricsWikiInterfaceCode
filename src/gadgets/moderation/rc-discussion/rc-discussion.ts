@@ -592,7 +592,7 @@ const config = mw.config.get([
         .done((res: IExpectedApiQueryCompareResponse) => {
           const comment = parseCompareApiQuery({ parser, res, heading, isReply });
           store!.data[date]![index]!.contents = comment;
-          console.log(store!.data);
+          DEBUG && console.log(DEBUGGING_ID, store!.data);
           resolve();
         })
         .catch(reject);
