@@ -12,6 +12,8 @@
  *    Uses Git logs to find this list of changed pages
  *  npm run sync -- --gadget "countdown, nsfw-modal"
  *    Updates the listed gadgets
+ *  npm run sync -- --skipGadgetsDefinition
+ *    Skip updating the gadgets definition
  *  npm run sync -- --siteinterface "common, vector-2022"
  *    Updates the listed site interface code
  *  npm run sync -- --update-all
@@ -158,27 +160,31 @@ async function getPagesToUpdate({
   updateAll,
   forGadgets,
   forSiteInterfaces,
+  skipGadgetsDefinition,
 }: {
-  from?: Date;
+  from: Date | null;
   updateAll?: boolean;
   forGadgets?: string[];
   forSiteInterfaces?: string[];
+  skipGadgetsDefinition?: boolean;
 }): Promise<Map<string, string>> {
   const res = new Map<string, string>();
   const restrictMode = forGadgets || forSiteInterfaces;
   const gadgetsToUpdate = new Set<string>();
 
-  let filepaths = await (from === undefined || updateAll || restrictMode
+  let filepaths = await (!from || updateAll || restrictMode
     ? getAllFilesFromSrc()
     : getFileChangesFromGit(from));
 
   for (let filepath of filepaths) {
     if (filepath.startsWith(`${gadgetsSubfolder}/`)) {
       if (basename(filepath) === "gadgets-definition.yaml") {
-        res.set(
-          "MediaWiki:Gadgets-definition",
-          resolve(gadgetsDistPath, "gadgets-definition.wikitext"),
-        );
+        if (!skipGadgetsDefinition) {
+          res.set(
+            "MediaWiki:Gadgets-definition",
+            resolve(gadgetsDistPath, "gadgets-definition.wikitext"),
+          );
+        }
       } else {
         const m = filepath.match(rxGadgetFolderStructure);
         if (m !== null) {
@@ -317,7 +323,13 @@ async function main() {
     };
     const forGadgets = convertCliArgToList(argv["gadget"] || "");
     const forSiteInterfaces = convertCliArgToList(argv["siteinterface"] || "");
+    const skipGadgetsDefinition = Boolean(argv["skipGadgetsDefinition"]);
     const updateAll = forGadgets || forSiteInterfaces ? false : "update-all" in argv;
+    let from: Date | null = null;
+
+    /* Get last updated time */
+    const lastUpdatedLogFileName = `last-updated${process.env.profile ? "." : ""}${process.env.profile || ""}.txt`;
+    const lastUpdatedLogFile = resolve(logsFolderPath, lastUpdatedLogFileName);
 
     if (forSiteInterfaces) {
       log(`Updating code for the following site interfaces: ${forSiteInterfaces.join(", ")}`);
@@ -325,31 +337,35 @@ async function main() {
     if (forGadgets) {
       log(`Updating code for the following gadgets: ${forGadgets.join(", ")}`);
     }
-    if (updateAll) {
-      log(`Force updating all gadgets...`);
+    if (!forSiteInterfaces && !forGadgets) {
+      if (updateAll) {
+        log(`Force updating all gadgets...`);
+      } else {
+        if (existsSync(lastUpdatedLogFile)) {
+          const rw = await readFile(lastUpdatedLogFile, { encoding: "utf-8", flag: "r" });
+          const rn = Date.parse(rw.trim());
+          if (!isNaN(rn)) {
+            from = new Date(rn);
+          }
+        }
+        log(
+          from
+            ? `Updating gadgets that have been updated since ${from.toDateString()}`
+            : "Updating all gadgets...",
+        );
+      }
     }
 
     log("Starting the deploy script...");
 
     const bot = await initBot();
 
-    /* Get last updated time */
-    const lastUpdatedLogFileName = `last-updated${process.env.profile ? "." : ""}${process.env.profile || ""}.txt`;
-    const lastUpdatedLogFile = resolve(logsFolderPath, lastUpdatedLogFileName);
-    let from: Date | undefined;
-    if (existsSync(lastUpdatedLogFile)) {
-      const rw = await readFile(lastUpdatedLogFile, { encoding: "utf-8", flag: "r" });
-      const rn = Date.parse(rw.trim());
-      if (!isNaN(rn)) {
-        from = new Date(rn);
-      }
-    }
-
     const pagesToUpdate = await getPagesToUpdate({
       from,
       updateAll,
       forGadgets,
       forSiteInterfaces,
+      skipGadgetsDefinition,
     });
 
     syncWikiCode(bot, pagesToUpdate);
