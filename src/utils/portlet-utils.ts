@@ -43,17 +43,16 @@ interface ActionLinkPortletItemProps {
  * Skin-agnostic util to add a link to the "Actions" portlet.
  *
  * @param skin
- * @param $list
  * @returns
  */
 export function addActionLinkToActionsPortlet(
   skin: string,
-  $list: JQuery<HTMLElement>,
   { commonId, onClick, label, tooltip }: ActionLinkPortletItemProps,
 ): JQuery<HTMLElement> | null {
   if ($("#" + commonId).length > 0) {
     return null;
   }
+  let $list = findActionsPortlet(skin)!;
   let tag = "<a>";
   if (["minerva", "citizen"].indexOf(skin) > -1) {
     tag = "<span>";
