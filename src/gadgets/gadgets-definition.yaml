@@ -240,6 +240,22 @@ gadgets:
         namespaces: "0,2,500"
         actions:
           - edit
+    lyrics-editor-redux:
+      description: 'This gadget adds an "Edit Lyrics Table" action button on WikiEditor (AKA Source Editor) that allows easier editing of lyrics tables throughout the VOCALOID Lyrics Wiki.'
+      authors:
+        - CoolMikeHatsune22
+      code:
+        - lyrics-editor-redux.ts
+        - lyrics-editor-redux.vue
+      resourceLoader:
+        default: false
+        package: true
+        dependencies:
+          - jquery.textSelection
+          - mediawiki.jqueryMsg
+        namespaces: "0,2,500"
+        actions:
+          - edit
     view-source:
       description: "This gadget adds a 'View Source' toggle option that lets you peek at the raw wiki source code. Useful for editors. Adapted from FANDOM Developers Wiki."
       authors:
