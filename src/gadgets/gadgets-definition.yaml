@@ -120,6 +120,7 @@ gadgets:
         - browser/songs-browser-utils-album
         - browser/songs-browser-utils-category
       resourceLoader:
+        default: true
         namespaces: "0,14"
         actions:
           - view
