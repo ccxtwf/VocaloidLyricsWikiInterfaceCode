@@ -53331,6 +53331,7 @@ ${prefix}.ht-multi-select-editor-item-selected input::after {
 			"caption-side": compileRxFromEnum("top", "bottom")
 		} };
 	})();
+	const LIST_ALLOWED_STYLES = Object.keys(allowedStyles["*"]);
 	/**
 	*
 	* @param s
@@ -53378,10 +53379,15 @@ ${prefix}.ht-multi-select-editor-item-selected input::after {
 		td.innerText = "";
 		if (!value) return td;
 		const kvPairs = value.matchAll(/([a-zA-Z\-0-9]+)\s*:\s*([^;<>]*)/g);
-		for (const [_, k, v] of kvPairs) {
+		for (const [m, k, v] of kvPairs) {
 			const span = document.createElement("span");
-			span.style.setProperty(k, v);
-			span.innerText = v;
+			if (LIST_ALLOWED_STYLES.indexOf(k) < 0) {
+				span.classList.add("disallowed-style");
+				span.innerText = m;
+			} else {
+				span.style.setProperty(k, v);
+				span.innerText = v;
+			}
 			td.append(span, "; ");
 		}
 		return td;

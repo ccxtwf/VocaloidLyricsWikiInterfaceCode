@@ -78,3 +78,28 @@
     max-width: calc(100vw - 10rem);
   }
 }
+/* <ref> items on lyrics tables */
+body {
+  counter-reset: ref;
+}
+#lyrics-editor {
+  /* Render non-whitelisted styles */
+}
+#lyrics-editor .ref {
+  font-size: 0;
+  counter-increment: ref;
+  margin-inline-start: 2px;
+  vertical-align: super;
+}
+#lyrics-editor .ref::after {
+  content: "[" counter(ref) "]";
+  font-size: 0.6rem;
+  vertical-align: super;
+  color: var(--color-info);
+}
+#lyrics-editor .disallowed-style {
+  color: var(--color-error);
+  text-decoration: line-through;
+  font-style: italic;
+  font-weight: 600;
+}
