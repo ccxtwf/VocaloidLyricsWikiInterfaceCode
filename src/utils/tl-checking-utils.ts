@@ -83,7 +83,7 @@ export function parseTlCheckingTocData(data: MwApiParseTocResults, isThirdParty:
           tlAuthor,
           link,
           isThirdParty,
-          isOfficial: /^official$/i.test(tlAuthor),
+          isOfficial: /^(?:official|.*? *\(official\)|official *\(.*?\))$/i.test(tlAuthor),
           outcome,
           comments,
         };
