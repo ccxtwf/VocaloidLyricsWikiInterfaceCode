@@ -31,7 +31,7 @@ const messages = {
   "vlw-lyrics-editor--external-link":
     'This tool is an on-wiki version of the <span class="plainlinks">[https://ccxtwf.github.io/VLW-Page-Generator-v3/#/lyrics-editor Lyrics Editor]</span> on the VLW Page Generators.',
   "vlw-lyrics-editor--report-message":
-    "You can report any bugs to [[MediaWiki talk:Gadget-lyrics-editor]] or to [[User talk:CoolMikeHatsune22|the script developer's user talk page.]]",
+    "You can report any bugs to [[MediaWiki talk:Gadget-lyrics-editor-redux]] or to [[User talk:CoolMikeHatsune22|the script developer's user talk page.]]",
 };
 mw.messages.set(messages);
 
