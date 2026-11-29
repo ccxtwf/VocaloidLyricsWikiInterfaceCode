@@ -192,6 +192,8 @@ const allowedStyles = (() => {
   };
 })();
 
+export const LIST_ALLOWED_STYLES = Object.keys(allowedStyles["*"]);
+
 /**
  *
  * @param s

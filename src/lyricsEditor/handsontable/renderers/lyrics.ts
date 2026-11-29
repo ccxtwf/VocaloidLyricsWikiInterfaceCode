@@ -1,5 +1,5 @@
 import type { CellProperties, HotInstance } from "handsontable/base";
-import { sanitizeHtml } from "../utils/sanitizeHtml";
+import { sanitizeHtml, LIST_ALLOWED_STYLES } from "../utils/sanitizeHtml";
 
 /**
  *
@@ -26,10 +26,16 @@ export function customStyleRenderer(
     return td;
   }
   const kvPairs = (value as string).matchAll(/([a-zA-Z\-0-9]+)\s*:\s*([^;<>]*)/g);
-  for (const [_, k, v] of kvPairs) {
+  for (const [m, k, v] of kvPairs) {
     const span = document.createElement("span");
-    span.style.setProperty(k, v);
-    span.innerText = v;
+    if (LIST_ALLOWED_STYLES.indexOf(k) < 0) {
+      span.classList.add("disallowed-style");
+      span.innerText = m;
+    } else {
+      // Allowed style
+      span.style.setProperty(k, v);
+      span.innerText = v;
+    }
     td.append(span, "; ");
   }
   return td;
