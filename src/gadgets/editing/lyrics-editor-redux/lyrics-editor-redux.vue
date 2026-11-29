@@ -215,10 +215,23 @@ export default {
       if (!this.hot) {
         return;
       }
+      const oldColCount = (this.hot as HotInstance).countCols();
       const columns = LyricsEditor.utils.determineColumnHeaders(this.state.toggleText);
+      const colHeaders = ["Custom style", ...columns];
+      const colWidths = [100, ...Array(columns.length).fill(250)];
       (this.hot as HotInstance).updateSettings({
-        colHeaders: ["Custom style", ...columns],
+        colHeaders,
+        colWidths,
       });
+      if (colHeaders.length !== oldColCount) {
+        const n = colHeaders.length;
+        const addCells = Math.max(0, n - oldColCount);
+        const data = (this.hot as HotInstance).getData().map((row) => {
+          const newRow = row.slice(0, n).concat(Array(addCells).fill(null));
+          return newRow;
+        });
+        (this.hot as HotInstance).updateData(data);
+      }
     },
     onHotTableCreateColumn(index: number, amount: number, source?: ChangeSource) {
       DEBUG &&
