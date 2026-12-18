@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
-  "ignorePatterns": ["**/*.md", "**/*.json"],
+  "ignorePatterns": ["**/*.md", "**/*.json", "dist/**/*"],
 
   "semi": true,
   "singleQuote": false,
