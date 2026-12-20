@@ -27,6 +27,7 @@ function resolveGadgetsDefinitionWikitextFile(): string {
 export async function writeWikitextFile(
   ctx: PluginContext,
   gadgetsDefinition: GadgetsDefinition,
+  explicitlySetResourceLoader: boolean,
 ): Promise<void> {
   const startTime = Date.now();
   try {
@@ -46,7 +47,11 @@ export async function writeWikitextFile(
           (!enableAll && !hmGadgetNames.has(gadgetId))
         )
           continue;
-        const wikitext = createSingleGadgetDefinitionWikitext(gadgetName, gadgetDefinition);
+        const wikitext = createSingleGadgetDefinitionWikitext(
+          gadgetName,
+          gadgetDefinition,
+          explicitlySetResourceLoader,
+        );
         if (wikitext !== null) {
           s.push(wikitext);
         }
@@ -72,6 +77,7 @@ export async function writeWikitextFile(
 function createSingleGadgetDefinitionWikitext(
   gadgetName: string,
   gadgetDefinition: GadgetDefinition,
+  explicitlySetResourceLoader: boolean,
 ): string | null {
   if (gadgetDefinition.disabled) return null;
   let { code: gadgetCodeFiles = [], resourceLoader = {} } = gadgetDefinition;
@@ -79,11 +85,7 @@ function createSingleGadgetDefinitionWikitext(
   gadgetCodeFiles = gadgetCodeFiles.map((filename) => resolveFileExtension(filename));
 
   let resourceLoaderConditions = compileResourceLoaderConditions(resourceLoader);
-  if (resourceLoaderConditions !== null) {
-    resourceLoaderConditions = "|" + resourceLoaderConditions;
-  }
-
-  return `* ${gadgetName}[ResourceLoader${resourceLoaderConditions}]|${gadgetCodeFiles.join("|")}`;
+  return `* ${gadgetName}[${explicitlySetResourceLoader ? "ResourceLoader|" : ""}${resourceLoaderConditions}]|${gadgetCodeFiles.join("|")}`;
 }
 
 /**

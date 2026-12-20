@@ -11,12 +11,13 @@ import type { GadgetsDefinition } from "../../dev-utils/models/index.ts";
  */
 export default function generateGadgetsDefinitionWikitext(
   gadgetsDefinition: GadgetsDefinition,
+  { explicitlySetResourceLoader = true }: { explicitlySetResourceLoader?: boolean } = {},
 ): TsdownPlugin {
   return {
     name: "generate-gadgets-definition-wikitext",
 
     async closeBundle() {
-      await writeWikitextFile(this, gadgetsDefinition);
+      await writeWikitextFile(this, gadgetsDefinition, explicitlySetResourceLoader);
     },
   };
 }

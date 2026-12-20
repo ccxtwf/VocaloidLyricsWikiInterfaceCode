@@ -45,7 +45,7 @@ export default defineConfig(async (): Promise<UserConfig> => {
        */
       loadEnvironmentPlugin(),
       bannerPlugin(bundleEntry, gadgetsDefinition),
-      gadgetsDefinitionPlugin(gadgetsDefinition),
+      gadgetsDefinitionPlugin(gadgetsDefinition, { explicitlySetResourceLoader: false }),
       mwGadgetImplementationPlugin(gadgetsToBuild),
       serveAndLoadGadgetsPlugin(gadgetsToBuild, mwInterfaceCodeToBuild),
       duplicatePerEntryPlugin(/^src\/utils\//),
