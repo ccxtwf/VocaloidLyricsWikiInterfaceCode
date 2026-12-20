@@ -12,7 +12,8 @@ const ALLOWED_PAGES = [
   "Help_talk:Translation_Checking",
   "Help_talk:Translation_Checking/Third-Party",
 ];
-const TOC_SELECTOR = "toc";
+const TOC_CONTAINER_ID = "toc";
+const TOC_META_SELECTOR = 'meta[property="mw:PageProp/toc"]';
 const DEBUGGING_ID = "[tl-checking-adv-toc]";
 
 const messages = {
@@ -77,11 +78,23 @@ mw.messages.set(messages);
 
   function createApp(): void {
     try {
+      let container = document.getElementById(TOC_CONTAINER_ID);
+      if (container) {
+        container.querySelector("ul")!.remove();
+      } else if ((container = document.querySelector(TOC_META_SELECTOR))) {
+        const m = container;
+        container = document.createElement("div");
+        container.setAttribute("id", TOC_CONTAINER_ID);
+        container.classList.add("toc");
+        container.setAttribute("role", "navigation");
+        m.after(container);
+      } else {
+        throw new Error("Failed to locate table of contents");
+      }
       const TlCheckingAdvToc = mw_require("./tl-checking-adv-toc.vue");
       const vueAppContainer = document.createElement("div");
       vueAppContainer.classList.add("tl-checking-toc-container");
-      document.getElementById(TOC_SELECTOR)!.querySelector("ul")!.remove();
-      document.getElementById(TOC_SELECTOR)!.appendChild(vueAppContainer);
+      container.appendChild(vueAppContainer);
       const $app = Vue.createMwApp(TlCheckingAdvToc).use(pinia);
       $store = mw_require("./tl-checking-adv-toc-store.js")();
       $app
