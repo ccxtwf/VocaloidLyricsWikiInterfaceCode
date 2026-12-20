@@ -36,10 +36,27 @@ const messages = {
 mw.messages.set(messages);
 
 (function (mw) {
+  function isVisualEditorActive() {
+    return Boolean(
+      //@ts-ignore
+      window.ve && window.ve.init && window.ve.init.target && window.ve.init.target.active,
+    );
+  }
+
   function installPortletLink() {
     addActionLinkToActionsPortlet(mw.config.get("skin"), {
       commonId: PORTLET_LINK_ID,
-      onClick: showModal,
+      onClick: function () {
+        //! It is possible to load onto a page with the Edit Lyrics Table button if having recently saved and
+        //! redirected to the saved page again. In such a case, we want the button to redirect to edit
+        //! mode
+        if (isVisualEditorActive() || ["edit", "submit"].indexOf(mw.config.get("wgAction")) < 0) {
+          return window.navigation.navigate(
+            mw.util.getUrl(null, { action: "edit", editlyrics: "true" }),
+          );
+        }
+        showModal();
+      },
       label: mw.msg("vlw-lyrics-editor--menu-prompt"),
       tooltip: mw.msg("vlw-lyrics-editor--menu-tooltip"),
     });
@@ -55,7 +72,7 @@ mw.messages.set(messages);
 
   async function loadDependencies() {
     const SERVE_FROM_ENDPOINT =
-      "https://cdn.jsdelivr.net/gh/ccxtwf/VocaloidLyricsWikiInterfaceCode@7f1c94645b99c7c816f3ac5d5d13299059f7f43b/dist";
+      "https://cdn.jsdelivr.net/gh/ccxtwf/VocaloidLyricsWikiInterfaceCode@14dde0781b61b4d6c99e41abd0743daba94a8d43/dist";
     const promise = $.when(
       mw.loader.getScript(SERVE_FROM_ENDPOINT + "/lyricsEditor.min.js"),
       mw.loader.using(["vue", "@wikimedia/codex"]),
@@ -111,4 +128,6 @@ mw.messages.set(messages);
   }
   installContainer();
   installPortletLink();
+  // Automatically show the modal if redirected by URL
+  if (mw.util.getParamValue("editlyrics")) showModal();
 })(mediaWiki);

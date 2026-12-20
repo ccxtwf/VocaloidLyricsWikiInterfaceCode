@@ -135,6 +135,13 @@ export default {
         }
         const editor = $("#" + this.editor);
         const oldParts = this.parsed[this.state.selected] as RegExpMatchArray;
+        DEBUG &&
+          console.log(DEBUGGING_ID, {
+            oldParts,
+            toggleText: this.state.toggleText,
+            translator: this.state.translator,
+            isOfficialTranslation: this.state.isOfficialTranslation,
+          });
         const newSegment = LyricsEditor.utils.buildNewLyricsSegment(
           oldParts,
           (this.hot! as HotInstance).getData(),
