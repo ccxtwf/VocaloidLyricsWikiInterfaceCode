@@ -73511,6 +73511,7 @@ ${prefix}.ht-multi-select-editor-item-selected input::after {
 		*/
 		if (!translatorTemplate || !/\|\s*lang\s*=/.test(translatorTemplate)) translatorTemplate = newTranslatorTemplate || "";
 		else if (newTranslatorTemplate) translatorTemplate += "\n" + newTranslatorTemplate;
+		if (append && !append.startsWith("\n")) append = "\n" + append;
 		if (translationNotes && !rxTranslationNotes.test(append)) append = "\n" + translationNotes + append;
 		return `${toggleText}${moreNotifs}${lyrics}${translatorTemplate ? "\n" : ""}${translatorTemplate}${append}`;
 	}
