@@ -88,18 +88,20 @@
 }
 
 .cdx-info-chip.third-party {
-  border-color: var(--border-color-subtle);
-  color: var(--border-color-subtle);
+  border-color: var(--border-color-subtle, #aaa);
+  color: var(--border-color-subtle, #121212);
 }
 
 .cdx-info-chip.official-tl {
-  border-color: var(--border-color-subtle);
-  color: var(--border-color-subtle);
+  border-color: var(--border-color-subtle, #aaa);
+  color: var(--border-color-subtle, #121212);
 }
 
 .cdx-info-chip.item-group-count {
   background-color: #b51666;
-  color: white;
+  .cdx-info-chip__text {
+    color: white;
+  }
   border: none;
 }
 
