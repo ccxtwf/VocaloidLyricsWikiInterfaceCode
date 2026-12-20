@@ -7,10 +7,10 @@ const DEBUGGING_ID = "songs-browser";
 // =================
 const messages = {
   "songs-browser--dropdown-text": "Mark certain song pages",
-  "songs-browser--has-eng-tl-menu-label": "Songs with English translation",
+  "songs-browser--has-eng-tl-menu-label": "Songs with an English translation",
   "songs-browser--has-eng-tl-tooltip": "This page has an available English translation",
   "songs-browser--has-eng-tl-chip-text": "ENG",
-  "songs-browser--needs-eng-tl-menu-label": "Songs in need of English translation",
+  "songs-browser--needs-eng-tl-menu-label": "Songs in need of an English translation",
   "songs-browser--needs-eng-tl-tooltip": "This page needs an English translation",
   "songs-browser--needs-eng-tl-chip-text": "NEEDS TL",
   "songs-browser--genai-menu-label": "Songs using Generative AI",
