@@ -1300,3 +1300,318 @@ describe("buildNewLyricsSegment - replacing", () => {
     expect(newTable).toBe(expected);
   });
 });
+
+describe("buildNewLyricsSegment - make sure that each segment of a page that is being replaced is replaced cleanly", () => {
+  test("With external links following the lyrics section", () => {
+    // Old inputs
+    const oldParts = extractLyricsTablesFromWikipageSrc(`== Lyrics ==
+{{lyrics toggle|jp:Japanese|rom:Romaji}}
+{| {{lyrics table class}}
+|- class="lyrics-table-header"
+! {{lyrics header}}
+|-
+|あいうえお
+|aiueo
+|-
+|かきくけこ
+|kakikukeko
+|}
+
+== External Links ==
+* {{VDB|S/1501}}
+`)[0];
+    // New inputs
+    const toggleText = `{{lyrics toggle|jp:Japanese|rom:Romaji|eng:English}}`;
+    const lyricsData = [
+      ["", "あいうえお", "aiueo", "ABCDEFG"],
+      ["", "かきくけこ", "kakikukeko", "HIJKLMN"],
+    ];
+    const translator = "John Doe";
+    const isOfficialTranslation = false;
+    const newTable = buildNewLyricsSegment(oldParts, lyricsData, {
+      toggleText,
+      translator,
+      isOfficialTranslation,
+    });
+
+    const expected = `{{lyrics toggle|jp:Japanese|rom:Romaji|eng:English}}
+{| {{lyrics table class}}
+|- class="lyrics-table-header"
+! {{lyrics header}}
+|-
+|あいうえお
+|aiueo
+|ABCDEFG
+|-
+|かきくけこ
+|kakikukeko
+|HIJKLMN
+|}
+{{Translator|John Doe}}
+== External Links ==
+`;
+    expect(newTable).toBe(expected);
+  });
+
+  test("First part of a tabber 1", () => {
+    // Old inputs
+    const oldParts = extractLyricsTablesFromWikipageSrc(`== Lyrics ==
+<tabber>
+Original =
+{{lyrics toggle|jp:Japanese|rom:Romaji}}
+{| {{lyrics table class}}
+|- class="lyrics-table-header"
+! {{lyrics header}}
+|-
+|あいうえお
+|aiueo
+|-
+|かきくけこ
+|kakikukeko
+|}
+|-|
+Remix = 
+{{lyrics toggle|jp:Japanese|rom:Romaji}}
+{| {{lyrics table class}}
+|- class="lyrics-table-header"
+! {{lyrics header}}
+|-
+|らりるれろ
+|rarirurero
+|-
+|さしすせそ
+|sasisuseso
+|}
+</tabber>
+
+== External Links ==
+* {{VDB|S/1501}}
+`)[0];
+    // New inputs
+    const toggleText = `{{lyrics toggle|jp:Japanese|rom:Romaji|eng:English}}`;
+    const lyricsData = [
+      ["", "あいうえお", "aiueo", "ABCDEFG"],
+      ["", "かきくけこ", "kakikukeko", "HIJKLMN"],
+    ];
+    const translator = "John Doe";
+    const isOfficialTranslation = false;
+    const newTable = buildNewLyricsSegment(oldParts, lyricsData, {
+      toggleText,
+      translator,
+      isOfficialTranslation,
+    });
+
+    const expected = `{{lyrics toggle|jp:Japanese|rom:Romaji|eng:English}}
+{| {{lyrics table class}}
+|- class="lyrics-table-header"
+! {{lyrics header}}
+|-
+|あいうえお
+|aiueo
+|ABCDEFG
+|-
+|かきくけこ
+|kakikukeko
+|HIJKLMN
+|}
+{{Translator|John Doe}}
+|-|`;
+    expect(newTable).toBe(expected);
+  });
+
+  test("Last part of a tabber 1", () => {
+    // Old inputs
+    const oldParts = extractLyricsTablesFromWikipageSrc(`== Lyrics ==
+<tabber>
+Original =
+{{lyrics toggle|jp:Japanese|rom:Romaji}}
+{| {{lyrics table class}}
+|- class="lyrics-table-header"
+! {{lyrics header}}
+|-
+|あいうえお
+|aiueo
+|-
+|かきくけこ
+|kakikukeko
+|}
+|-|
+Remix = 
+{{lyrics toggle|jp:Japanese|rom:Romaji}}
+{| {{lyrics table class}}
+|- class="lyrics-table-header"
+! {{lyrics header}}
+|-
+|らりるれろ
+|rarirurero
+|-
+|さしすせそ
+|sasisuseso
+|}
+</tabber>
+
+== External Links ==
+* {{VDB|S/1501}}
+`)[1];
+    // New inputs
+    const toggleText = `{{lyrics toggle|jp:Japanese|rom:Romaji|eng:English}}`;
+    const lyricsData = [
+      ["", "らりるれろ", "rarirurero", "ABCDEFG"],
+      ["", "さしすせそ", "sasisuseso", "HIJKLMN"],
+    ];
+    const translator = "John Doe";
+    const isOfficialTranslation = false;
+    const newTable = buildNewLyricsSegment(oldParts, lyricsData, {
+      toggleText,
+      translator,
+      isOfficialTranslation,
+    });
+
+    const expected = `{{lyrics toggle|jp:Japanese|rom:Romaji|eng:English}}
+{| {{lyrics table class}}
+|- class="lyrics-table-header"
+! {{lyrics header}}
+|-
+|らりるれろ
+|rarirurero
+|ABCDEFG
+|-
+|さしすせそ
+|sasisuseso
+|HIJKLMN
+|}
+{{Translator|John Doe}}
+</tabber>`;
+    expect(newTable).toBe(expected);
+  });
+
+  test("First part of a tabber 2", () => {
+    // Old inputs
+    const oldParts = extractLyricsTablesFromWikipageSrc(`== Lyrics ==
+<tabber>
+|-| Original =
+{{lyrics toggle|jp:Japanese|rom:Romaji}}
+{| {{lyrics table class}}
+|- class="lyrics-table-header"
+! {{lyrics header}}
+|-
+|あいうえお
+|aiueo
+|-
+|かきくけこ
+|kakikukeko
+|}
+|-| Remix = 
+{{lyrics toggle|jp:Japanese|rom:Romaji}}
+{| {{lyrics table class}}
+|- class="lyrics-table-header"
+! {{lyrics header}}
+|-
+|らりるれろ
+|rarirurero
+|-
+|さしすせそ
+|sasisuseso
+|}
+</tabber>
+
+== External Links ==
+* {{VDB|S/1501}}
+`)[0];
+    // New inputs
+    const toggleText = `{{lyrics toggle|jp:Japanese|rom:Romaji|eng:English}}`;
+    const lyricsData = [
+      ["", "あいうえお", "aiueo", "ABCDEFG"],
+      ["", "かきくけこ", "kakikukeko", "HIJKLMN"],
+    ];
+    const translator = "John Doe";
+    const isOfficialTranslation = false;
+    const newTable = buildNewLyricsSegment(oldParts, lyricsData, {
+      toggleText,
+      translator,
+      isOfficialTranslation,
+    });
+
+    const expected = `{{lyrics toggle|jp:Japanese|rom:Romaji|eng:English}}
+{| {{lyrics table class}}
+|- class="lyrics-table-header"
+! {{lyrics header}}
+|-
+|あいうえお
+|aiueo
+|ABCDEFG
+|-
+|かきくけこ
+|kakikukeko
+|HIJKLMN
+|}
+{{Translator|John Doe}}
+|-|`;
+    expect(newTable).toBe(expected);
+  });
+
+  test("Last part of a tabber 2", () => {
+    // Old inputs
+    const oldParts = extractLyricsTablesFromWikipageSrc(`== Lyrics ==
+<tabber>
+|-| Original =
+{{lyrics toggle|jp:Japanese|rom:Romaji}}
+{| {{lyrics table class}}
+|- class="lyrics-table-header"
+! {{lyrics header}}
+|-
+|あいうえお
+|aiueo
+|-
+|かきくけこ
+|kakikukeko
+|}
+|-| Remix = 
+{{lyrics toggle|jp:Japanese|rom:Romaji}}
+{| {{lyrics table class}}
+|- class="lyrics-table-header"
+! {{lyrics header}}
+|-
+|らりるれろ
+|rarirurero
+|-
+|さしすせそ
+|sasisuseso
+|}
+</tabber>
+
+== External Links ==
+* {{VDB|S/1501}}
+`)[1];
+    // New inputs
+    const toggleText = `{{lyrics toggle|jp:Japanese|rom:Romaji|eng:English}}`;
+    const lyricsData = [
+      ["", "らりるれろ", "rarirurero", "ABCDEFG"],
+      ["", "さしすせそ", "sasisuseso", "HIJKLMN"],
+    ];
+    const translator = "John Doe";
+    const isOfficialTranslation = false;
+    const newTable = buildNewLyricsSegment(oldParts, lyricsData, {
+      toggleText,
+      translator,
+      isOfficialTranslation,
+    });
+
+    const expected = `{{lyrics toggle|jp:Japanese|rom:Romaji|eng:English}}
+{| {{lyrics table class}}
+|- class="lyrics-table-header"
+! {{lyrics header}}
+|-
+|らりるれろ
+|rarirurero
+|ABCDEFG
+|-
+|さしすせそ
+|sasisuseso
+|HIJKLMN
+|}
+{{Translator|John Doe}}
+</tabber>`;
+    expect(newTable).toBe(expected);
+  });
+});

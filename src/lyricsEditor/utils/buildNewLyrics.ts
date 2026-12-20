@@ -78,6 +78,9 @@ export function buildNewLyricsSegment(
   } else if (newTranslatorTemplate) {
     translatorTemplate += "\n" + newTranslatorTemplate;
   }
+  if (append && !append.startsWith("\n")) {
+    append = "\n" + append;
+  }
   if (translationNotes && !rxTranslationNotes.test(append)) {
     append = "\n" + translationNotes + append;
   }
