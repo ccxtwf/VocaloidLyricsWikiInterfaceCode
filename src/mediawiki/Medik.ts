@@ -1,6 +1,30 @@
 /* All JavaScript here will be loaded for users of the Medik skin */
 "use strict";
 
+/**
+ * When a page is loaded with an anchor hash (e.g. #anchor), the page may not
+ * necessarily finished loading all the <head> styles & assets before it
+ * calculates the scroll position to the relevant anchor target.
+ * This causes an issue when padding & margin styling are applied *after*
+ * the page has scrolled to the anchor target, causing the target to scroll
+ * downwards.
+ * Hence, we make the webpage scroll to the target after styling has been applied.
+ **/
+$(() => {
+  if (!window.location.hash) return;
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      const el = document.getElementById(decodeURI(window.location.hash.slice(1)));
+      //! Hack: Give a short enough time for CSS to be applied and layout to be repainted
+      if (el)
+        setTimeout(() => {
+          DEBUG && console.log("Scrolling into view...");
+          el.scrollIntoView({ behavior: "instant" });
+        }, 300);
+    });
+  });
+});
+
 /* Configure collapsible sidebar menu */
 $("#site-navigation > .mw-portlet > .mw-portlet-body").addClass("collapse");
 $(
