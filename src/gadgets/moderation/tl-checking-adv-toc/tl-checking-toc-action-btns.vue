@@ -44,6 +44,7 @@ const buttons1 = [
   { value: 1, label: mw.msg("tl-adv-toc--first-party") },
   { value: 2, label: mw.msg("tl-adv-toc--third-party") },
   { value: 3, label: mw.msg("tl-adv-toc--official") },
+  { value: 4, label: mw.msg("tl-adv-toc--nonofficial-3rd") },
   { value: 0, label: mw.msg("tl-adv-toc--all") },
 ];
 const buttons2 = [

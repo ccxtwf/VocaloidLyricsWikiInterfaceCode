@@ -8,10 +8,13 @@ function qualifyTlItemBySource(
   { isThirdParty, isOfficial }: TlCheckingParsedQueueItem,
   sourceMode: SourceModeEnum,
 ) {
-  if (sourceMode < 1) {
-    return true; // show all items
-  }
-  return sourceMode < 3 ? (isThirdParty ? 2 : 1) === sourceMode : isOfficial;
+  return sourceMode < 1
+    ? true // show all items
+    : sourceMode < 3
+      ? (isThirdParty ? 2 : 1) === sourceMode
+      : sourceMode < 4
+        ? isOfficial
+        : isThirdParty && !isOfficial;
 }
 
 function qualifyTlItemByStatus({ outcome }: TlCheckingParsedQueueItem, statusMode: StatusModeEnum) {

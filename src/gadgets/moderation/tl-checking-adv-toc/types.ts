@@ -10,7 +10,8 @@ export type SourceModeEnum =
   | /* Select all sources */ 0
   | /* First-party tls */ 1
   | /* Third-party tls */ 2
-  | /* Official tls */ 3;
+  | /* Official tls */ 3
+  | /* Non-official 3rd party */ 4;
 export type StatusModeEnum = /* Select all */ 0 | /* Checked tls */ 1 | /* Unchecked tls */ 2;
 
 export interface IAppStore {

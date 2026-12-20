@@ -24,6 +24,7 @@ const messages = {
   "tl-adv-toc--first-party": "First Party",
   "tl-adv-toc--third-party": "Third Party",
   "tl-adv-toc--official": "Official",
+  "tl-adv-toc--nonofficial-3rd": "Third Party (non-official)",
   "tl-adv-toc--checked": "Checked",
   "tl-adv-toc--unchecked": "Unchecked",
   "tl-adv-toc--all": "All",
