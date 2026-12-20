@@ -140,22 +140,20 @@ a.mw-echo-notifications-badge.mw-echo-notification-badge-nojs.oo-ui-icon-tray {
 }
 
 /* Collapsible navigation menus */
-#site-navigation > .sidebar-inner > .mw-portlet > h3 > .menu-btn {
-  width: 12px;
-  height: 16px;
+#site-navigation > .sidebar-inner > .mw-portlet .menu-btn {
   float: right;
-  content: "";
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-image: url(https://upload.wikimedia.org/wikipedia/commons/5/5a/Microsoft_Fluent_UI_%E2%80%93_ic_fluent_triangle_down_20_filled.svg);
-  opacity: 0.8;
+  &::before {
+    width: 12px;
+    height: 16px;
+    content: "▼";
+    display: inline-block;
+  }
 }
 #site-navigation > .sidebar-inner > .mw-portlet > h3 {
   cursor: pointer !important;
 }
-#site-navigation > .sidebar-inner > .mw-portlet:has(.mw-portlet-body.show) .menu-btn {
-  background-image: url(https://upload.wikimedia.org/wikipedia/commons/9/9f/Microsoft_Fluent_UI_%E2%80%93_ic_fluent_triangle_up_20_filled.svg);
+#site-navigation > .sidebar-inner > .mw-portlet:has(.mw-portlet-body.show) .menu-btn::before {
+  content: "▲";
 }
 .mw-portlet-body.collapse {
   display: none;
