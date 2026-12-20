@@ -50,9 +50,19 @@
     .ht-lyrics-dark-mode();
   }
 }
-@media (prefers-color-scheme: dark) {
+html.theme-dark,
+html.skin-theme-clientpref-night,
+:root.skin-theme-clientpref-night {
   #lyrics-editor .ht-theme-auto {
     .ht-lyrics-dark-mode();
+  }
+}
+@media screen and (prefers-color-scheme: dark) {
+  html.skin-theme-clientpref-os,
+  :root.skin-theme-clientpref-os {
+    #lyrics-editor .ht-theme-auto {
+      .ht-lyrics-dark-mode();
+    }
   }
 }
 
