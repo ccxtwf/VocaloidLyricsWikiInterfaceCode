@@ -99,7 +99,7 @@ mw.messages.set(messages);
   }
 
   function getPageContents(): string {
-    const editor = document.getElementById(EDITOR_TEXTAREA_SELECTOR) as HTMLTextAreaElement | null;
+    const editor = $("#" + EDITOR_TEXTAREA_SELECTOR);
     if (!editor) {
       mw.notify(
         mw.msg(
@@ -111,7 +111,7 @@ mw.messages.set(messages);
       console.error(DEBUGGING_ID, "Cannot find element by ID " + EDITOR_TEXTAREA_SELECTOR);
       return "";
     }
-    return editor.value;
+    return editor.textSelection("getContents") || "";
   }
 
   async function createApp() {

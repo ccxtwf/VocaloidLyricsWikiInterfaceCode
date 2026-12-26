@@ -151,7 +151,7 @@ export default {
             isOfficialTranslation: this.state.isOfficialTranslation,
           },
         );
-        const oldPage = editor.textSelection("getContents") ?? "";
+        const oldPage = editor.textSelection("getContents") || "";
         const newPage = oldPage.replace(oldParts[0], newSegment);
         editor.textSelection("setContents", newPage);
 
