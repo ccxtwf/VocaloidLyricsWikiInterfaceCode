@@ -73078,7 +73078,7 @@ ${prefix}.ht-multi-select-editor-item-selected input::after {
 	function parseLyrics(rxResults) {
 		var _translator;
 		const toggleText = rxResults.groups.toggle;
-		const nColumns = Array.from(toggleText.matchAll(/\|/g)).length;
+		const nColumns = Array.from(toggleText.matchAll(/\|(?!\s*lang\s*=)/g)).length;
 		let translator = (_translator = rxResults.groups.translator) !== null && _translator !== void 0 ? _translator : "";
 		const isOfficialTranslation = rxResults.groups.moreNotifs.match(/\{\{[Oo]fficialEnglishNotify[^}]*\}\}/) !== null;
 		const lyrics = [];
@@ -73374,6 +73374,12 @@ ${prefix}.ht-multi-select-editor-item-selected input::after {
 		const res = [];
 		const components = toggleText.trim().matchAll(/(?<=^\{\{[Ll]yrics[_ ]toggle\s*\||\|).*?(?=\||\}\}$)/g);
 		for (const component of components) {
+			let arg = component[0];
+			if (/.*?=/.test(arg)) {
+				const m = arg.match(/\d+\s*=\s*(.*)/);
+				if (!m) continue;
+				arg = m[1];
+			}
 			const [a, ...b] = component[0].split(":");
 			res.push(b.length ? b.join(":") : a);
 		}
