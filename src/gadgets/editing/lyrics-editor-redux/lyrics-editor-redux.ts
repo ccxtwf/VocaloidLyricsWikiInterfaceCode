@@ -72,7 +72,7 @@ mw.messages.set(messages);
 
   async function loadDependencies() {
     const SERVE_FROM_ENDPOINT =
-      "https://cdn.jsdelivr.net/gh/ccxtwf/VocaloidLyricsWikiInterfaceCode@14dde0781b61b4d6c99e41abd0743daba94a8d43/dist";
+      "https://cdn.jsdelivr.net/gh/ccxtwf/VocaloidLyricsWikiInterfaceCode@fa05ba9d0319f8a686e701dbf3bdeea57bf1eea5/dist";
     const promise = $.when(
       mw.loader.getScript(SERVE_FROM_ENDPOINT + "/lyricsEditor.min.js"),
       mw.loader.using(["vue", "@wikimedia/codex"]),
