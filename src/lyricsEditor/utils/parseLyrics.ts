@@ -22,7 +22,7 @@ export function parseLyrics(rxResults: RegExpMatchArray): {
   isOfficialTranslation: boolean;
 } {
   const toggleText = rxResults.groups!.toggle;
-  const nColumns = Array.from(toggleText.matchAll(/\|/g)).length;
+  const nColumns = Array.from(toggleText.matchAll(/\|(?!\s*lang\s*=)/g)).length;
 
   let translator = rxResults.groups!.translator ?? "";
 

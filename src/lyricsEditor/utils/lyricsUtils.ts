@@ -527,6 +527,12 @@ export function determineColumnHeaders(toggleText: string): string[] {
     .trim()
     .matchAll(/(?<=^\{\{[Ll]yrics[_ ]toggle\s*\||\|).*?(?=\||\}\}$)/g);
   for (const component of components) {
+    let arg = component[0];
+    if (/.*?=/.test(arg)) {
+      const m = arg.match(/\d+\s*=\s*(.*)/);
+      if (!m) continue;
+      arg = m[1];
+    }
     const [a, ...b] = component[0].split(":");
     res.push(b.length ? b.join(":") : a);
   }

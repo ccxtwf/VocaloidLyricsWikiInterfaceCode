@@ -372,6 +372,90 @@ describe("parseLyrics", () => {
       ],
     },
     {
+      d: "Japanese song with a custom ISO language code 1",
+      i: `{{lyrics toggle|jp:Japanese|rom:Romaji|eng:English|lang=ja}}
+{| {{lyrics table class}}
+|- class="lyrics-table-header"
+! {{lyrics header}}
+|-
+|あいうえお
+|aiueo
+|ABCDEFG
+|-
+|かきくけこ
+|kakikukeko
+|HIJKLMN
+|}
+{{Translator|John Doe}}`,
+      o: [
+        {
+          toggleText: "{{lyrics toggle|jp:Japanese|rom:Romaji|eng:English|lang=ja}}",
+          lyrics: [
+            ["", "あいうえお", "aiueo", "ABCDEFG"],
+            ["", "かきくけこ", "kakikukeko", "HIJKLMN"],
+          ],
+          translator: "John Doe",
+          isOfficialTranslation: false,
+        },
+      ],
+    },
+    {
+      d: "Japanese song with a custom ISO language code 2",
+      i: `{{lyrics toggle|jp:Japanese|rom:Romaji|eng:English| lang = ja}}
+{| {{lyrics table class}}
+|- class="lyrics-table-header"
+! {{lyrics header}}
+|-
+|あいうえお
+|aiueo
+|ABCDEFG
+|-
+|かきくけこ
+|kakikukeko
+|HIJKLMN
+|}
+{{Translator|John Doe}}`,
+      o: [
+        {
+          toggleText: "{{lyrics toggle|jp:Japanese|rom:Romaji|eng:English| lang = ja}}",
+          lyrics: [
+            ["", "あいうえお", "aiueo", "ABCDEFG"],
+            ["", "かきくけこ", "kakikukeko", "HIJKLMN"],
+          ],
+          translator: "John Doe",
+          isOfficialTranslation: false,
+        },
+      ],
+    },
+    {
+      d: "Japanese song with a custom ISO language code 3",
+      i: `{{lyrics toggle|1=jp:Japanese|2=rom:Romaji|3=eng:English|lang=ja}}
+{| {{lyrics table class}}
+|- class="lyrics-table-header"
+! {{lyrics header}}
+|-
+|あいうえお
+|aiueo
+|ABCDEFG
+|-
+|かきくけこ
+|kakikukeko
+|HIJKLMN
+|}
+{{Translator|John Doe}}`,
+      o: [
+        {
+          toggleText: "{{lyrics toggle|1=jp:Japanese|2=rom:Romaji|3=eng:English|lang=ja}}",
+          lyrics: [
+            ["", "あいうえお", "aiueo", "ABCDEFG"],
+            ["", "かきくけこ", "kakikukeko", "HIJKLMN"],
+          ],
+          translator: "John Doe",
+          isOfficialTranslation: false,
+        },
+      ],
+    },
+    {
       d: "Edge case - Too many columns",
       i: `{{lyrics toggle|jp:Japanese|rom:Romaji|eng:English}}
 {| {{lyrics table class}}
